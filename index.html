@@ -1,0 +1,289 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudyPro</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #090909;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  padding: 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #302714;
+}
+
+.logo {
+  color: #d6ad55;
+  font-size: 27px;
+  font-weight: bold;
+}
+
+.logo span {
+  color: white;
+}
+
+.menu {
+  color: #d6ad55;
+  font-size: 14px;
+}
+
+.hero {
+  text-align: center;
+  padding: 65px 20px 45px;
+}
+
+.hero h1 {
+  font-size: 36px;
+  margin-bottom: 18px;
+}
+
+.gold {
+  color: #d6ad55;
+}
+
+.hero p {
+  color: #aaa;
+  line-height: 1.7;
+  margin-bottom: 25px;
+}
+
+.btn {
+  background: linear-gradient(135deg,#f2d58a,#b78a32);
+  color: #111;
+  border: none;
+  padding: 14px 25px;
+  border-radius: 9px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.container {
+  padding: 20px;
+  max-width: 850px;
+  margin: auto;
+}
+
+.section-title {
+  color: #e2bd6d;
+  margin: 35px 0 20px;
+  font-size: 23px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 14px;
+}
+
+.card {
+  background: #151515;
+  border: 1px solid #44371f;
+  border-radius: 14px;
+  padding: 20px 14px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.card:active {
+  transform: scale(.97);
+}
+
+.card .emoji {
+  font-size: 30px;
+  margin-bottom: 12px;
+}
+
+.card h3 {
+  color: #e4c477;
+  font-size: 16px;
+  margin-bottom: 9px;
+}
+
+.card p {
+  color: #aaa;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.panel {
+  background: #151515;
+  border: 1px solid #80632d;
+  padding: 20px;
+  border-radius: 14px;
+  margin-top: 15px;
+}
+
+input, textarea {
+  width: 100%;
+  background: #090909;
+  border: 1px solid #80632d;
+  color: white;
+  padding: 14px;
+  border-radius: 8px;
+  margin: 10px 0;
+  font-size: 15px;
+}
+
+.result {
+  color: #e4c477;
+  line-height: 1.8;
+  margin-top: 15px;
+  white-space: pre-wrap;
+}
+
+footer {
+  text-align: center;
+  padding: 35px 15px;
+  margin-top: 50px;
+  border-top: 1px solid #44371f;
+  color: #999;
+  font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">Study<span>Pro</span></div>
+  <div class="menu">TA'LIM PLATFORMASI</div>
+</header>
+
+<section class="hero">
+  <h1>Bilim sari <span class="gold">birinchi qadam!</span></h1>
+  <p>
+    O'qish, o'rganish va rivojlanish uchun
+    barcha imkoniyatlar bir joyda.
+  </p>
+  <button class="btn" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">
+    Boshlash →
+  </button>
+</section>
+
+<main class="container">
+
+<h2 class="section-title" id="services">✦ StudyPro xizmatlari</h2>
+
+<div class="cards">
+
+<div class="card" onclick="showSection('fanlar')">
+  <div class="emoji">🎓</div>
+  <h3>Fanlar</h3>
+  <p>Turli fanlarni o'rganing.</p>
+</div>
+
+<div class="card" onclick="showSection('ai')">
+  <div class="emoji">🤖</div>
+  <h3>AI yordamchi</h3>
+  <p>Savollaringizga yordam oling.</p>
+</div>
+
+<div class="card" onclick="showSection('slides')">
+  <div class="emoji">📊</div>
+  <h3>Prezentatsiya</h3>
+  <p>Slaydlar rejasini tayyorlang.</p>
+</div>
+
+<div class="card" onclick="showSection('premium')">
+  <div class="emoji">💎</div>
+  <h3>Premium</h3>
+  <p>Qo'shimcha imkoniyatlar.</p>
+</div>
+
+</div>
+
+<div id="fanlar" class="panel" hidden>
+<h2 class="gold">🎓 Fanlar</h2>
+<p>Matematika</p>
+<p>Ingliz tili</p>
+<p>Informatika</p>
+<p>Iqtisodiyot</p>
+<p>Tarix</p>
+</div>
+
+<div id="ai" class="panel" hidden>
+<h2 class="gold">🤖 AI yordamchi</h2>
+<p>Savolingizni yozing:</p>
+<input id="question" placeholder="Savolingiz...">
+<button class="btn" onclick="askAI()">Yuborish</button>
+<div id="answer" class="result"></div>
+</div>
+
+<div id="slides" class="panel" hidden>
+<h2 class="gold">📊 Prezentatsiya yaratish</h2>
+<p>Mavzuni kiriting:</p>
+<input id="topic" placeholder="Masalan: O'zbekiston iqtisodiyoti">
+<button class="btn" onclick="makeSlides()">Tayyorlash</button>
+<div id="slideResult" class="result"></div>
+</div>
+
+<div id="premium" class="panel" hidden>
+<h2 class="gold">💎 StudyPro Premium</h2>
+<p>Premium imkoniyatlar tez orada ishga tushadi.</p>
+<p>Hozircha bepul foydalanishingiz mumkin!</p>
+</div>
+
+</main>
+
+<footer>
+  <div class="logo">StudyPro</div>
+  <p>Bilim — kelajak kaliti.</p>
+  <p>© 2026 StudyPro</p>
+</footer>
+
+<script>
+function showSection(id) {
+  ['fanlar','ai','slides','premium'].forEach(x => {
+    document.getElementById(x).hidden = true;
+  });
+
+  document.getElementById(id).hidden = false;
+  document.getElementById(id).scrollIntoView({behavior:'smooth'});
+}
+
+function askAI() {
+  let q = document.getElementById('question').value.trim();
+  if(!q) {
+    alert("Savolingizni yozing!");
+    return;
+  }
+  document.getElementById('answer').textContent =
+    "Savolingiz: " + q +
+    "\n\nAI yordamchi hozircha demo rejimida. Haqiqiy AI xizmatini ulash keyingi bosqichda amalga oshiriladi.";
+}
+
+function makeSlides() {
+  let t = document.getElementById('topic').value.trim();
+  if(!t) {
+    alert("Mavzuni kiriting!");
+    return;
+  }
+
+  document.getElementById('slideResult').textContent =
+    "PREZENTATSIYA: " + t +
+    "\n\n1-SLAYD: Mavzu bilan tanishuv" +
+    "\n\n2-SLAYD: Asosiy tushunchalar" +
+    "\n\n3-SLAYD: Muhim ma'lumotlar" +
+    "\n\n4-SLAYD: Misollar" +
+    "\n\n5-SLAYD: Xulosa";
+}
+</script>
+
+</body>
+  </html>
+  
