@@ -1,0 +1,2 @@
+# StudyPro
+StudyPro-talim platformasi
