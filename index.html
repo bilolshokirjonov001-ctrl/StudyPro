@@ -286,4 +286,161 @@ function makeSlides() {
 
 </body>
   </html>
-  
+
+// STUDYPRO POWERPOINT SYSTEM
+
+const slidePanel = document.getElementById("slides");
+
+const slideOptions = document.createElement("div");
+slideOptions.innerHTML = `
+  <p class="gold" style="margin-top:18px">
+    Slaydlar sonini tanlang:
+  </p>
+  <select id="slideCount"
+    style="width:100%;padding:14px;background:#090909;
+    color:#e4c477;border:1px solid #80632d;
+    border-radius:8px;margin:10px 0">
+    ${[5,10,15,20,30,40,50,75,100].map(n =>
+      `<option value="${n}">${n} ta slayd</option>`
+    ).join("")}
+  </select>
+  <button class="btn" onclick="downloadPresentation()">
+    📥 PowerPoint yuklab olish
+  </button>
+`;
+slidePanel.appendChild(slideOptions);
+
+window.makeSlides = function() {
+  const topic = document.getElementById("topic").value.trim();
+  const count = Number(document.getElementById("slideCount").value);
+
+  if (!topic) {
+    alert("Mavzuni kiriting!");
+    return;
+  }
+
+  const headings = [
+    "Mavzu bilan tanishuv",
+    "Asosiy tushunchalar",
+    "Mavzuning maqsadi",
+    "Muhim ma'lumotlar",
+    "Asosiy yo'nalishlar",
+    "Afzalliklari",
+    "Kamchiliklari",
+    "Amaliy misollar",
+    "Tahlil",
+    "Xulosa"
+  ];
+
+  let result = "PREZENTATSIYA: " + topic + "\n\n";
+
+  for (let i = 0; i < count; i++) {
+    result += (i + 1) + "-SLAYD: " +
+      headings[i % headings.length] +
+      "\nMavzu: " + topic + "\n\n";
+  }
+
+  document.getElementById("slideResult").textContent = result;
+};
+
+window.downloadPresentation = async function() {
+  const topic = document.getElementById("topic").value.trim();
+  const count = Number(document.getElementById("slideCount").value);
+
+  if (!topic) {
+    alert("Avval mavzuni kiriting!");
+    return;
+  }
+
+  try {
+    if (!window.PptxGenJS) {
+      alert("PowerPoint kutubxonasi yuklanmoqda. Internetni tekshirib, yana bosing.");
+      if (!document.getElementById("pptxLibrary")) {
+        const script = document.createElement("script");
+        script.id = "pptxLibrary";
+        script.src = "https://cdn.jsdelivr.net/npm/pptxgenjs/dist/pptxgen.bundle.js";
+        document.head.appendChild(script);
+      }
+      return;
+    }
+
+    const pptx = new PptxGenJS();
+    pptx.layout = "LAYOUT_WIDE";
+    pptx.author = "StudyPro";
+    pptx.subject = topic;
+    pptx.title = topic;
+    pptx.theme = {
+      headFontFace: "Arial",
+      bodyFontFace: "Arial",
+      lang: "uz-UZ"
+    };
+
+    const headings = [
+      "Mavzu bilan tanishuv",
+      "Asosiy tushunchalar",
+      "Mavzuning maqsadi",
+      "Muhim ma'lumotlar",
+      "Asosiy yo'nalishlar",
+      "Afzalliklari",
+      "Kamchiliklari",
+      "Amaliy misollar",
+      "Tahlil",
+      "Xulosa"
+    ];
+
+    for (let i = 0; i < count; i++) {
+      const slide = pptx.addSlide();
+      slide.background = { color: "090909" };
+
+      slide.addText(topic, {
+        x: 0.6, y: 0.3, w: 12, h: 0.5,
+        fontSize: 16, color: "D6AD55",
+        bold: true
+      });
+
+      slide.addShape(pptx.ShapeType.line, {
+        x: 0.6, y: 1, w: 12, h: 0,
+        line: { color: "D6AD55", width: 1.5 }
+      });
+
+      slide.addText((i + 1) + ". " + headings[i % headings.length], {
+        x: 0.8, y: 1.5, w: 11.5, h: 1,
+        fontSize: 28, bold: true,
+        color: "E4C477",
+        breakLine: false
+      });
+
+      slide.addText(
+        "Mavzu: " + topic +
+        "\n\nBu slayd uchun asosiy ma'lumotlarni kiriting." +
+        "\n\nMuhim fikrlar, misollar va izohlarni shu yerda joylashtiring.",
+        {
+          x: 0.9, y: 3, w: 11, h: 2.5,
+          fontSize: 21, color: "FFFFFF",
+          breakLine: false,
+          valign: "mid",
+          margin: 0.15
+        }
+      );
+
+      slide.addText(
+        "StudyPro  |  " + (i + 1) + " / " + count,
+        {
+          x: 0.8, y: 6.8, w: 11.5, h: 0.3,
+          fontSize: 11, color: "D6AD55",
+          align: "right"
+        }
+      );
+    }
+
+    await pptx.writeFile({
+      fileName: "StudyPro-Prezentatsiya.pptx"
+    });
+
+    alert("PowerPoint tayyor!");
+
+  } catch (error) {
+    alert("Xatolik yuz berdi. Internetni tekshiring va qayta urinib ko'ring.");
+  }
+};
+      
